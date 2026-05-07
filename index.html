@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ĐỀ KIỂM TRA 3 - Trắc nghiệm online</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f1f5f9;
+    color:#111827;
+    line-height:1.6;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+header{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:30px;
+    border-radius:18px;
+    margin-bottom:25px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+header h1{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+header p{
+    opacity:.95;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    border-radius:16px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.question h3{
+    margin-bottom:15px;
+    color:#1e3a8a;
+}
+
+.option{
+    border:2px solid #dbeafe;
+    padding:12px;
+    border-radius:12px;
+    margin-bottom:10px;
+    cursor:pointer;
+    transition:.2s;
+    background:#fff;
+}
+
+.option:hover{
+    background:#eff6ff;
+}
+
+.option.correct{
+    background:#dcfce7;
+    border-color:#16a34a;
+    color:#166534;
+    font-weight:bold;
+}
+
+.option.wrong{
+    background:#fee2e2;
+    border-color:#dc2626;
+    color:#991b1b;
+}
+
+.option.locked{
+    pointer-events:none;
+}
+
+.result{
+    margin-top:8px;
+    font-weight:bold;
+}
+
+.correct-text{
+    color:#15803d;
+}
+
+.wrong-text{
+    color:#dc2626;
+}
+
+.submit-btn{
+    width:100%;
+    padding:16px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    font-size:18px;
+    border-radius:14px;
+    cursor:pointer;
+    transition:.2s;
+    margin-top:20px;
+}
+
+.submit-btn:hover{
+    background:#1d4ed8;
+}
+
+.score-box{
+    margin-top:25px;
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    display:none;
+}
+
+.score-box h2{
+    color:#1d4ed8;
+    margin-bottom:10px;
+}
+
+@media(max-width:768px){
+    header h1{
+        font-size:24px;
+    }
+
+    .question{
+        padding:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>ĐỀ KIỂM TRA 3</h1>
+    <p>Các thời kỳ phiên dịch Kinh điển</p>
+    <br>
+    <p><strong>Chọn đáp án để xem đúng/sai ngay</strong></p>
+    <p>Sai → chọn lại đến khi đúng</p>
+</header>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="submitQuiz()">
+    Nộp bài
+</button>
+
+<div class="score-box" id="scoreBox">
+    <h2>KẾT QUẢ</h2>
+    <p id="scoreText"></p>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"Câu 1: Thời Ngụy có các nhà dịch giả như:",
+options:[
+"Đàm Ma Ca La, Đàm Đế",
+"An Thế Cao, Chi Lâu Ca Sấm",
+"Cưu Ma La Thập, Giác Hiền",
+"Khương Tăng Hội, Chi Khiêm"
+],
+answer:0
+},
+
+{
+q:"Câu 2: Ngài Đàm Ma Ca La dịch Tăng Kỳ giới bổn vào:",
+options:[
+"thời Đông Tấn",
+"thời Hán",
+"thời Ngụy",
+"thời Tây Tấn"
+],
+answer:2
+},
+
+{
+q:"Câu 3: Dịch giả Tăng Kỳ giới bổn là Ngài:",
+options:[
+"Trúc Pháp Hộ",
+"Đàm Ma Ca La",
+"An Thế Cao",
+"Nghiêm Phật Ðiều"
+],
+answer:1
+},
+
+{
+q:"Câu 4: Dịch giả Tăng Kỳ giới bổn là Ngài:",
+options:[
+"Đàm Ma Ca La thời Hán",
+"Đàm Ma Ca La thời Ngô",
+"Đàm Ma Ca La thời Ngụy",
+"Đàm Ma Ca La thời Tây Tấn"
+],
+answer:2
+},
+
+{
+q:"Câu 5: Ngài Đàm Ma Ca La cùng với Ngài Đàm Đế dịch:",
+options:[
+"Tăng Kỳ giới tâm",
+"luật Tứ phần Đàm Vô Đức yết ma",
+"Bát thập tụng luật",
+"Tăng Kỳ giới bổn"
+],
+answer:1
+},
+
+{
+q:"Câu 6: Ngài Đàm Ma Ca La dịch luật Tứ phần Đàm Vô Đức yết ma cùng với Ngài:",
+options:[
+"Chu Sĩ Hành",
+"Trúc Pháp Hộ",
+"Nghiêm Phật Ðiều",
+"Đàm Đế"
+],
+answer:3
+},
+
+{
+q:"Câu 7: Thời Ngô có các nhà dịch giả như:",
+options:[
+"Cưu Ma La Thập, Giác Hiền",
+"Đàm Ma Ca La, Đàm Đế",
+"An Thế Cao, Chi Lâu Ca Sấm",
+"Khương Tăng Hội, Chi Khiêm"
+],
+answer:3
+},
+
+{
+q:"Câu 8: Cư sĩ Chi Khiêm là người nước:",
+options:[
+"Thiên Trúc",
+"Đại Nguyệt Chi",
+"Khương Cư",
+"An Tức"
+],
+answer:1
+},
+
+{
+q:"Câu 9: Cư sĩ Chi Khiêm học đạo với Ngài:",
+options:[
+"Chi Lượng",
+"Chi Lâu Ca Sấm",
+"Chi Sấm",
+"An Thế Cao"
+],
+answer:0
+},
+
+{
+q:"Câu 10: Dịch phẩm tiêu biểu của Cư sĩ Chi Khiêm:",
+options:[
+"Kinh Pháp Hoa, Phật Thuyết Bột kinh sao",
+"Kinh Duy Ma Cật, Kinh Vu Lan",
+"Kinh Duy Ma Cật, kinh Hoa Nghiêm",
+"Kinh Duy Ma Cật, Kinh Đại Minh Độ"
+],
+answer:3
+},
+
+{
+q:"Câu 11: Dịch giả quyển Lục Độ Tập Kinh là Ngài:",
+options:[
+"Chu Sĩ Hành",
+"Đàm Đế",
+"Nghiêm Phật Ðiều",
+"Khương Tăng Hội"
+],
+answer:3
+},
+
+{
+q:"Câu 12: Dịch giả quyển Lục Độ Tập Kinh là Ngài:",
+options:[
+"Khương Tăng Hội thời Ngô",
+"Khương Tăng Hội thời Hán",
+"Chi Khiêm thời Ngô",
+"Khương Tăng Hội thời Tây Tấn"
+],
+answer:0
+},
+
+{
+q:"Câu 13: Ngài Trúc Pháp Hộ là cao Tăng nước:",
+options:[
+"Tây Tấn",
+"Ngô",
+"Đông Tấn",
+"Tiền Hán"
+],
+answer:0
+},
+
+{
+q:"Câu 14: Dịch giả kinh Vu Lan là Ngài:",
+options:[
+"Trúc Pháp Hộ",
+"Chu Sĩ Hành",
+"Nghiêm Phật Ðiều",
+"Đàm Đế"
+],
+answer:0
+},
+
+{
+q:"Câu 15: Dịch giả kinh Vu Lan là Ngài:",
+options:[
+"Trúc Pháp Hộ thời Tây Tấn",
+"Trúc Pháp Hộ thời Đông Tấn",
+"Trúc Pháp Hộ thời Hán",
+"Khương Tăng Hội thời Ngô"
+],
+answer:0
+},
+
+{
+q:"Câu 16: 'Phật giáo đại sự biểu' của Trung Hoa về Ngài Trúc Pháp Hộ là:",
+options:[
+"kinh Pháp Hoa, kinh Vu Lan",
+"dịch Kinh Niết Bàn, Kinh A hàm",
+"dịch Kinh Niết Bàn, kinh Pháp Hoa",
+"dịch Kinh Niết Bàn, kinh Hoa Nghiêm"
+],
+answer:2
+},
+
+{
+q:"Câu 17: Lịch sử phiên dịch của Phật giáo Trung Hoa có 3 cái mốc là:",
+options:[
+"Khương Tăng Hội-Cưu Ma La Thập-Huyền Tráng",
+"Trúc Pháp Hộ-Cưu Ma La Thập-Huyền Tráng",
+"Trúc Pháp Hộ-Đạo An-Huyền Tráng",
+"Trúc Pháp Hộ-Cưu Ma La Thập-Huệ Viễn"
+],
+answer:1
+},
+
+{
+q:"Câu 18: Thời Đông Tấn thập lục quốc, các nước có Phật giáo là:",
+options:[
+"Đông Tấn, Hậu Triệu, Tiền Tần, Hậu Tần, Bắc Lương",
+"Hậu Triệu, Thành, Tiền Tần, Hậu Tần, Tây Tần",
+"Hậu Triệu, Tây Tấn, Đông Tấn, Tiền Tần, Hạ",
+"Hậu Triệu, Đông Tấn, Tiền Tần, Thành, Hậu Lương"
+],
+answer:0
+},
+
+{
+q:"Câu 19: Thời Đông Tấn thập lục quốc, các nước có truyền dịch kinh điển là:",
+options:[
+"Tiền Tần, Hậu Tần, Thành, Hạ",
+"Hạ, Tiền Tần, Hậu Tần, Hậu Triệu",
+"Đông Tấn, Tiền Tần, Hậu Tần, Bắc Lương",
+"Hậu Triệu, Tây Tấn, Đông Tấn, Thành"
+],
+answer:2
+},
+
+{
+q:"Câu 20: Ngài Phật Đồ Trừng là cao Tăng nước:",
+options:[
+"Hậu Tần",
+"Hậu Triệu",
+"Tiền Tần",
+"Ngụy"
+],
+answer:1
+},
+
+{
+q:"Câu 21: Ngài Phật Đồ Trừng là Thầy của Ngài:",
+options:[
+"Đạo Sanh",
+"Đạo An",
+"Huệ Viễn",
+"Chi Khiêm"
+],
+answer:1
+},
+
+{
+q:"Câu 22: Ngài Đạo An là cao Tăng nước:",
+options:[
+"Tiền Tần",
+"Ngụy",
+"Ngô",
+"Hậu Tần"
+],
+answer:0
+},
+
+{
+q:"Câu 23: Ngài Đạo An là thầy của Ngài:",
+options:[
+"La Thập",
+"Chi Khiêm",
+"Huệ Viễn",
+"Đàm Đế"
+],
+answer:2
+},
+
+{
+q:"Câu 24: Tăng Ni lấy họ Thích bắt đầu từ Ngài:",
+options:[
+"Huệ Viễn",
+"Đạo An",
+"Cưu Ma La Thập",
+"Chi Lâu Ca Sấm"
+],
+answer:1
+},
+
+{
+q:"Câu 25: Làm sáng nghĩa kinh điển cổ xưa, khởi đầu từ Ngài:",
+options:[
+"Cưu Ma La Thập",
+"Chi Lâu Ca Sấm",
+"Đạo An",
+"Huệ Viễn"
+],
+answer:2
+},
+
+{
+q:"Câu 26: Tác giả quyển Tổng Lý Chúng Kinh Mục Lục là Ngài:",
+options:[
+"Đạo An nước Hậu Tần",
+"Đạo An nước Tiền Tần",
+"Đạo An nước Tây Tần",
+"Đạo An nước Dao Tần"
+],
+answer:1
+},
+
+{
+q:"Câu 27: Quyển Tổng Lý Chúng Kinh Mục Lục được ra đời vào thời:",
+options:[
+"Tùy Đường",
+"Nam Bắc Triều",
+"Đông Tấn",
+"Minh Thanh"
+],
+answer:2
+},
+
+{
+q:"Câu 28: Quyển Tổng Lý Chúng Kinh Mục Lục còn được gọi là:",
+options:[
+"An Lục",
+"Tam Tạng Ký Tập",
+"Hựu Lục",
+"Tam Bảo Ký"
+],
+answer:0
+},
+
+{
+q:"Câu 29: Phật Thuyết Bột kinh sao được dịch sang tiếng Việt với nhan đề:",
+options:[
+"Kinh Niết Bàn",
+"Kinh Pháp Hoa",
+"Kinh Hiền Nhân",
+"Kinh Đại Minh Độ"
+],
+answer:2
+},
+
+{
+q:"Câu 30: “Thiên hạ bác tri, bất xuất tam Chi”, “tam Chi” là:",
+options:[
+"Chi Lâu Ca Sấm, Chi Lượng, Chi Khiêm",
+"Chi Lâu Ca Sấm, Chi Lượng, Trúc Pháp Hộ",
+"Chi Lâu Ca Sấm, Chi Lượng, Cưu Ma La Thập",
+"Chi Lâu Ca Sấm, Chi Lượng, Khương Tăng Hội"
+],
+answer:0
+},
+
+{
+q:"Câu 31: Từ quyển kinh An Ban Thủ Ý, Đạo giáo lập ra pháp:",
+options:[
+"Sổ tức",
+"Thai Tức",
+"Lục Diệu",
+"Niệm Phật"
+],
+answer:1
+},
+
+{
+q:"Câu 32: Từ quyển kinh An Ban Thủ Ý, Đại sư Trí Giả lập ra pháp môn:",
+options:[
+"Sổ tức",
+"Thai Tức",
+"Lục Diệu",
+"Niệm Phật"
+],
+answer:2
+},
+
+{
+q:"Câu 33: Tác giả quyển Tổng Lý Chúng Kinh Mục Lục là Ngài:",
+options:[
+"Đạo An",
+"Tăng Triệu",
+"Huệ Viễn",
+"Khương Tăng Hội"
+],
+answer:0
+},
+
+{
+q:"Câu 34: Dịch phẩm tiêu biểu của Ngài Khương Tăng Hội là:",
+options:[
+"Lục Độ Tập Kinh",
+"Phật Thuyết Bột kinh sao",
+"kinh Vu lan",
+"Kinh Đại Minh Độ"
+],
+answer:0
+},
+
+{
+q:"Câu 35: Ngài Khương Tăng Hội đề tựa kinh:",
+options:[
+"An Ban Thủ ý",
+"Phật Thuyết Bột kinh sao",
+"Lục Độ Tập Kinh",
+"Kinh Đại Minh Độ"
+],
+answer:0
+},
+
+{
+q:"Câu 36: Ngài Khương Tăng Hội chú sớ kinh:",
+options:[
+"An Ban Thủ ý",
+"Phật Thuyết Bột kinh sao",
+"Lục Độ Tập Kinh",
+"Kinh Đại Minh Độ"
+],
+answer:0
+},
+
+{
+q:"Câu 37: Dịch giả quyển kinh Đạo Hành Bát nhã là Ngài:",
+options:[
+"Ca Diếp Ma Đằng và Trúc Pháp Lan",
+"Chi Lâu Ca Sấm",
+"An Thế Cao",
+"Cưu Ma La Thập"
+],
+answer:1
+},
+
+{
+q:"Câu 38: Được tôn xưng “Quốc chi đại bảo” là Ngài:",
+options:[
+"Ca Diếp Ma Đằng và Trúc Pháp Lan",
+"Phật Đồ Trừng",
+"An Thế Cao",
+"Cưu Ma La Thập"
+],
+answer:1
+},
+
+{
+q:"Câu 39: Dịch giả quyển Đại Minh Độ Kinh là Ngài:",
+options:[
+"Khương Tăng Hội",
+"Đàm Đế",
+"Nghiêm Phật Ðiều",
+"Chi Khiêm"
+],
+answer:3
+},
+
+{
+q:"Câu 40: Dịch giả quyển Đại Minh Độ Kinh là Ngài:",
+options:[
+"Tỳ kheo Chi Khiêm thời Ngô",
+"Tỳ kheo Chi Khiêm thời Hán",
+"Cư sĩ Chi Khiêm thời Ngô",
+"Cư sĩ Chi Khiêm thời Hán"
+],
+answer:2
+}
+
+];
+
+const quiz = document.getElementById("quiz");
+
+questions.forEach((item,index)=>{
+
+    let html = `
+    <div class="question">
+        <h3>${item.q}</h3>
+    `;
+
+    item.options.forEach((opt,i)=>{
+        html += `
+        <div class="option"
+            onclick="checkAnswer(this,${index},${i})">
+            ${String.fromCharCode(65+i)}. ${opt}
+        </div>
+        `;
+    });
+
+    html += `
+        <div class="result" id="result-${index}"></div>
+    </div>
+    `;
+
+    quiz.innerHTML += html;
+});
+
+let correctCount = 0;
+let lockedQuestions = {};
+
+function checkAnswer(el,qIndex,optIndex){
+
+    if(lockedQuestions[qIndex]) return;
+
+    const questionDiv = el.parentElement;
+    const options = questionDiv.querySelectorAll(".option");
+    const result = document.getElementById(`result-${qIndex}`);
+
+    if(optIndex === questions[qIndex].answer){
+
+        el.classList.add("correct");
+
+        result.innerHTML = "✅ Chính xác";
+        result.className = "result correct-text";
+
+        lockedQuestions[qIndex] = true;
+        correctCount++;
+
+        options.forEach(o=>{
+            o.classList.add("locked");
+        });
+
+    }else{
+
+        el.classList.add("wrong");
+
+        result.innerHTML = "❌ Sai, hãy chọn lại";
+        result.className = "result wrong-text";
+
+        setTimeout(()=>{
+            el.classList.remove("wrong");
+        },600);
+    }
+}
+
+function submitQuiz(){
+
+    const total = questions.length;
+
+    document.getElementById("scoreBox").style.display="block";
+
+    document.getElementById("scoreText").innerHTML =
+        `Bạn đã làm đúng <strong>${correctCount}/${total}</strong> câu`;
+}
+
+</script>
+
+</body>
+</html>
